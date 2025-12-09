@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Sugarfix</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="cart.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">🍰 Sugarfix</a>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link">Cakes</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <div class="nav-icons">
+                    <a href="cart.html" class="nav-icon active">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count">0</span>
+                    </a>
+                    <div id="auth-buttons">
+                        <button onclick="showLogin()" class="btn-login">Login</button>
+                        <button onclick="showRegister()" class="btn-register">Register</button>
+                    </div>
+                    <div id="user-menu" style="display: none;">
+                        <span id="username-display"></span>
+                        <button onclick="logout()" class="btn-logout">Logout</button>
+                    </div>
+                </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Home</a> / <span>Cart</span>
+        </div>
+    </div>
+
+    <!-- Cart Section -->
+    <div class="container">
+        <div class="cart-page">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>Shopping Cart</h1>
+                <p>Review your items and proceed to checkout</p>
+            </div>
+
+            <div class="cart-container">
+                <!-- Cart Items -->
+                <div class="cart-section">
+                    <div class="cart-header">
+                        <h2>Your Items (<span id="item-count">0</span>)</h2>
+                        <button id="clear-cart-btn" class="btn-clear" onclick="clearCart()">
+                            <i class="fas fa-trash"></i> Clear Cart
+                        </button>
+                    </div>
+                    
+                    <div id="cart-content" class="cart-items-container">
+                        <!-- Cart items will be loaded here -->
+                        <div class="loading-cart">
+                            <div class="spinner"></div>
+                            <p>Loading your cart...</p>
+                        </div>
+                    </div>
+                    
+                    <div id="empty-cart" class="empty-cart">
+                        <div class="empty-cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h2>Your cart is empty</h2>
+                        <p>Looks like you haven't added any cakes to your cart yet</p>
+                        <div class="empty-cart-actions">
+                            <button onclick="window.location.href='products.html'" class="btn-primary btn-large">
+                                <i class="fas fa-birthday-cake"></i> Browse Cakes
+                            </button>
+                            <button onclick="window.location.href='index.html'" class="btn-secondary btn-large">
+                                <i class="fas fa-home"></i> Back to Home
+                            </button>
+                        </div>
+                        <div class="empty-cart-recommendations">
+                            <h3>You might also like:</h3>
+                            <div class="recommendations-grid">
+                                <!-- Recommendations will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary-section">
+                    <div class="order-summary">
+                        <h2>Order Summary</h2>
+                        
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="subtotal">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Delivery Fee</span>
+                                <span id="delivery-fee">$5.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Tax (10%)</span>
+                                <span id="tax">$0.00</span>
+                            </div>
+                            
+                            <div class="summary-total">
+                                <span>Total</span>
+                                <span id="total-amount">$0.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Delivery Options -->
+                        <div class="delivery-options">
+                            <h3><i class="fas fa-shipping-fast"></i> Delivery Options</h3>
+                            <div class="option-group">
+                                <label class="option-item">
+                                    <input type="radio" name="delivery" value="standard" checked>
+                                    <span>
+                                        <strong>Standard Delivery</strong>
+                                        <small>3-5 business days • $5.00</small>
+                                    </span>
+                                </label>
+                                <label class="option-item">
+                                    <input type="radio" name="delivery" value="express">
+                                    <span>
+                                        <strong>Express Delivery</strong>
+                                        <small>1-2 business days • $10.00</small>
+                                    </span>
+                                </label>
+                                <label class="option-item">
+                                    <input type="radio" name="delivery" value="pickup">
+                                    <span>
+                                        <strong>Store Pickup</strong>
+                                        <small>Pickup at our store • Free</small>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Payment Methods -->
+                        <div class="payment-methods">
+                            <h3><i class="fas fa-credit-card"></i> Payment Method</h3>
+                            <div class="payment-icons">
+                                <i class="fab fa-cc-visa"></i>
+                                <i class="fab fa-cc-mastercard"></i>
+                                <i class="fab fa-cc-amex"></i>
+                                <i class="fab fa-cc-paypal"></i>
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                        </div>
+
+                        <!-- Checkout Button -->
+                        <div class="checkout-actions">
+                            <button id="checkout-btn" class="btn-checkout" onclick="showCheckoutModal()" disabled>
+                                <i class="fas fa-lock"></i> Proceed to Checkout
+                            </button>
+                            <p class="secure-checkout">
+                                <i class="fas fa-shield-alt"></i> Secure checkout • SSL encrypted
+                            </p>
+                            <div class="continue-shopping">
+                                <a href="products.html">
+                                    <i class="fas fa-arrow-left"></i> Continue Shopping
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Trust Badges -->
+                        <div class="trust-badges">
+                            <div class="trust-badge">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Secure Payment</span>
+                            </div>
+                            <div class="trust-badge">
+                                <i class="fas fa-truck"></i>
+                                <span>Free Delivery over $50</span>
+                            </div>
+                            <div class="trust-badge">
+                                <i class="fas fa-undo"></i>
+                                <span>Easy Returns</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recently Viewed -->
+    <section class="recently-viewed">
+        <div class="container">
+            <h2>Recently Viewed</h2>
+            <div class="recent-products-grid">
+                <!-- Recently viewed products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sugarfix</h3>
+                    <p>Making your celebrations sweeter with our delicious handcrafted cakes and pastries.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="products.html">Cakes</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="cart.html" class="active">Shopping Cart</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <a href="faq.html">FAQ</a>
+                    <a href="shipping.html">Shipping Info</a>
+                    <a href="returns.html">Returns Policy</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Cake Street, Colombo</p>
+                    <p><i class="fas fa-phone"></i> +94 77 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> info@sugarfix.com</p>
+                    <p><i class="fas fa-clock"></i> Mon-Sat: 8:00 AM - 8:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sugarfix. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content checkout-modal-content">
+            <span class="close">&times;</span>
+            
+            <div class="checkout-steps">
+                <div class="step active" data-step="1">
+                    <span class="step-number">1</span>
+                    <span class="step-label">Delivery</span>
+                </div>
+                <div class="step" data-step="2">
+                    <span class="step-number">2</span>
+                    <span class="step-label">Payment</span>
+                </div>
+                <div class="step" data-step="3">
+                    <span class="step-number">3</span>
+                    <span class="step-label">Confirm</span>
+                </div>
+            </div>
+
+            <div id="checkout-content">
+                <!-- Checkout steps content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content success-modal-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Order Confirmed!</h2>
+            <p id="success-message">Your order has been placed successfully.</p>
+            <div class="order-details" id="success-details"></div>
+            <div class="success-actions">
+                <button onclick="window.location.href='orders.html'" class="btn-primary">
+                    <i class="fas fa-clipboard-list"></i> View Orders
+                </button>
+                <button onclick="window.location.href='products.html'" class="btn-secondary">
+                    <i class="fas fa-shopping-bag"></i> Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="cart.js"></script>
+</body>
+</html>

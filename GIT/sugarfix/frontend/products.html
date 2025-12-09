@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Cakes - Sugarfix</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="products.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">🍰 Sugarfix</a>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link active">Cakes</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <div class="nav-icons">
+                    <a href="cart.html" class="nav-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count">0</span>
+                    </a>
+                    <div id="auth-buttons">
+                        <button onclick="showLogin()" class="btn-login">Login</button>
+                        <button onclick="showRegister()" class="btn-register">Register</button>
+                    </div>
+                    <div id="user-menu" style="display: none;">
+                        <span id="username-display"></span>
+                        <button onclick="logout()" class="btn-logout">Logout</button>
+                    </div>
+                </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Home</a> / <span>Cakes</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="products-page">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>Our Delicious Cakes</h1>
+                <p>Discover our collection of handcrafted cakes made with love</p>
+            </div>
+
+            <!-- Search and Filter Section -->
+            <div class="filter-section">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search cakes by name, ingredients..." 
+                           onkeyup="searchProducts()">
+                </div>
+                
+                <div class="filter-controls">
+                    <div class="filter-group">
+                        <label for="category-filter"><i class="fas fa-filter"></i> Category:</label>
+                        <select id="category-filter" onchange="filterProducts()">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="price-filter"><i class="fas fa-tag"></i> Price:</label>
+                        <select id="price-filter" onchange="filterProducts()">
+                            <option value="">Any Price</option>
+                            <option value="0-25">Under $25</option>
+                            <option value="25-50">$25 - $50</option>
+                            <option value="50-100">$50 - $100</option>
+                            <option value="100-9999">Over $100</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="sort-by"><i class="fas fa-sort"></i> Sort By:</label>
+                        <select id="sort-by" onchange="sortProducts()">
+                            <option value="name">Name A-Z</option>
+                            <option value="name_desc">Name Z-A</option>
+                            <option value="price_low">Price: Low to High</option>
+                            <option value="price_high">Price: High to Low</option>
+                            <option value="popular">Most Popular</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn-clear-filters" onclick="clearFilters()">
+                        <i class="fas fa-times"></i> Clear Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-container">
+                <!-- Sidebar Filters for desktop -->
+                <aside class="sidebar-filters">
+                    <h3>Filter By</h3>
+                    
+                    <div class="filter-category">
+                        <h4>Categories</h4>
+                        <div id="sidebar-categories" class="category-list">
+                            <!-- Categories will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="filter-category">
+                        <h4>Price Range</h4>
+                        <div class="price-slider">
+                            <input type="range" id="price-min" min="0" max="200" value="0" onchange="updatePriceRange()">
+                            <input type="range" id="price-max" min="0" max="200" value="200" onchange="updatePriceRange()">
+                            <div class="price-range-display">
+                                <span>Price: $<span id="min-price-display">0</span> - $<span id="max-price-display">200</span></span>
+                                <button onclick="applyPriceRange()" class="btn-apply">Apply</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-category">
+                        <h4>Special Offers</h4>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="filter-sale" onchange="filterProducts()">
+                            <span>On Sale</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="filter-popular" onchange="filterProducts()">
+                            <span>Popular Items</span>
+                        </label>
+                    </div>
+                </aside>
+
+                <!-- Products Grid -->
+                <main class="products-grid-section">
+                    <div class="products-header">
+                        <p id="products-count">Loading products...</p>
+                        <div class="view-toggle">
+                            <button id="view-grid" class="view-btn active" onclick="toggleView('grid')">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button id="view-list" class="view-btn" onclick="toggleView('list')">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="all-products-grid" class="products-grid grid-view">
+                        <!-- Products will be loaded here -->
+                    </div>
+                    
+                    <!-- Loading Indicator -->
+                    <div id="loading-products" class="loading-indicator">
+                        <div class="spinner"></div>
+                        <p>Loading delicious cakes...</p>
+                    </div>
+                    
+                    <!-- No Results Message -->
+                    <div id="no-products" class="no-results" style="display: none;">
+                        <i class="fas fa-cake"></i>
+                        <h3>No cakes found</h3>
+                        <p>Try adjusting your filters or search term</p>
+                        <button onclick="clearFilters()" class="btn-primary">Clear All Filters</button>
+                    </div>
+                </main>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination" style="display: none;">
+                <button id="prev-page" onclick="changePage(-1)" disabled>
+                    <i class="fas fa-chevron-left"></i> Previous
+                </button>
+                <div id="page-numbers" class="page-numbers"></div>
+                <button id="next-page" onclick="changePage(1)" disabled>
+                    Next <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Banner -->
+    <section class="featured-banner">
+        <div class="container">
+            <div class="banner-content">
+                <h2>Custom Cake Orders</h2>
+                <p>Have a special celebration? Let us create a custom cake just for you!</p>
+                <button onclick="window.location.href='contact.html'" class="btn-primary">
+                    <i class="fas fa-envelope"></i> Contact Us
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sugarfix</h3>
+                    <p>Making your celebrations sweeter with our delicious handcrafted cakes and pastries.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="products.html">Cakes</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="cart.html">Shopping Cart</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <a href="products.html?category=1">Birthday Cakes</a>
+                    <a href="products.html?category=2">Wedding Cakes</a>
+                    <a href="products.html?category=3">Custom Cakes</a>
+                    <a href="products.html?category=4">Pastries</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Cake Street, Colombo</p>
+                    <p><i class="fas fa-phone"></i> +94 77 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> info@sugarfix.com</p>
+                    <p><i class="fas fa-clock"></i> Mon-Sat: 8:00 AM - 8:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sugarfix. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modals -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <input type="text" id="login-username" placeholder="Username or Email" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <p>Don't have an account? <a href="#" onclick="showRegister()">Register here</a></p>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Register</h2>
+            <form id="register-form">
+                <input type="text" id="reg-username" placeholder="Username" required>
+                <input type="email" id="reg-email" placeholder="Email" required>
+                <input type="text" id="reg-fullname" placeholder="Full Name" required>
+                <input type="tel" id="reg-phone" placeholder="Phone">
+                <textarea id="reg-address" placeholder="Address"></textarea>
+                <input type="password" id="reg-password" placeholder="Password" required>
+                <input type="password" id="reg-confirm-password" placeholder="Confirm Password" required>
+                <button type="submit" class="btn-primary">Register</button>
+            </form>
+            <p>Already have an account? <a href="#" onclick="showLogin()">Login here</a></p>
+        </div>
+    </div>
+
+    <!-- Product Quick View Modal -->
+    <div id="quick-view-modal" class="modal">
+        <div class="modal-content quick-view-content">
+            <span class="close">&times;</span>
+            <div id="quick-view-product"></div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="products.js"></script>
+</body>
+</html>
