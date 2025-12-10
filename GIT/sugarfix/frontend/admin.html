@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SugarFix Admin Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, #2c3e50, #1a1a2e);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .logo h2 {
+            color: #fff;
+            font-size: 24px;
+        }
+
+        .logo span {
+            color: #4CAF50;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            padding: 15px 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-item.active {
+            background-color: #4CAF50;
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .stat-card .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #45a049;
+        }
+
+        .btn-danger {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #da190b;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .status {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-confirmed {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-delivered {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: relative;
+            background-color: white;
+            margin: 50px auto;
+            padding: 20px;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 10px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab.active {
+            border-bottom: 2px solid #4CAF50;
+            color: #4CAF50;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+            }
+            .main-content {
+                margin-left: 200px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+            }
+            .admin-container {
+                flex-direction: column;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2>Sugar<span>Fix</span> Admin</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </li>
+                <li class="nav-item" data-section="orders">
+                    <i class="fas fa-shopping-cart"></i> Orders
+                </li>
+                <li class="nav-item" data-section="products">
+                    <i class="fas fa-box"></i> Products
+                </li>
+                <li class="nav-item" data-section="categories">
+                    <i class="fas fa-tags"></i> Categories
+                </li>
+                <li class="nav-item" data-section="users">
+                    <i class="fas fa-users"></i> Users
+                </li>
+                <li class="nav-item" data-section="add-product">
+                    <i class="fas fa-plus-circle"></i> Add Product
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <h1 id="current-section">Dashboard</h1>
+                <div>
+                    <span id="current-time"></span>
+                    <button class="btn btn-primary" onclick="refreshData()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="content-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Orders</h3>
+                        <div class="number" id="total-orders">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Revenue</h3>
+                        <div class="number" id="total-revenue">$0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Users</h3>
+                        <div class="number" id="total-users">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Products</h3>
+                        <div class="number" id="total-products">0</div>
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    <h2>Recent Orders</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-orders">
+                            <!-- Recent orders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="orders" class="content-section" style="display: none;">
+                <div class="section-title">
+                    <h2>All Orders</h2>
+                    <div class="tabs">
+                        <div class="tab active" data-status="">All</div>
+                        <div class="tab" data-status="pending">Pending</div>
+                        <div class="tab" data-status="confirmed">Confirmed</div>
+                        <div class="tab" data-status="preparing">Preparing</div>
+                        <div class="tab" data-status="delivered">Delivered</div>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="all-orders">
+                            <!-- All orders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div id="products" class="content-section" style="display: none;">
+                <div class="section-title">
+                    <h2>All Products</h2>
+                    <button class="btn btn-primary" onclick="showAddProductForm()">
+                        <i class="fas fa-plus"></i> Add Product
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-list">
+                            <!-- Products will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Categories Section -->
+            <div id="categories" class="content-section" style="display: none;">
+                <div class="section-title">
+                    <h2>Categories</h2>
+                    <button class="btn btn-primary" onclick="showAddCategoryForm()">
+                        <i class="fas fa-plus"></i> Add Category
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categories-list">
+                            <!-- Categories will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div id="users" class="content-section" style="display: none;">
+                <div class="section-title">
+                    <h2>Users List</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Full Name</th>
+                                <th>Type</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-list">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Add Product Section -->
+            <div id="add-product" class="content-section" style="display: none;">
+                <div class="section-title">
+                    <h2>Add New Product</h2>
+                </div>
+                <form id="add-product-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-name">Product Name *</label>
+                            <input type="text" id="product-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-price">Price *</label>
+                            <input type="number" id="product-price" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-category">Category *</label>
+                            <select id="product-category" required>
+                                <!-- Categories will be loaded here -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-weight">Weight (g)</label>
+                            <input type="number" id="product-weight">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-description">Description</label>
+                        <textarea id="product-description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-ingredients">Ingredients</label>
+                        <textarea id="product-ingredients" rows="2"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-image">Image URL</label>
+                        <input type="text" id="product-image">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Product
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Order Details -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2>Order Details</h2>
+            <div id="order-details">
+                <!-- Order details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Status Update -->
+    <div id="statusModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2>Update Order Status</h2>
+            <div class="form-group">
+                <label for="status-select">New Status</label>
+                <select id="status-select">
+                    <option value="pending">Pending</option>
+                    <option value="confirmed">Confirmed</option>
+                    <option value="preparing">Preparing</option>
+                    <option value="out_for_delivery">Out for Delivery</option>
+                    <option value="delivered">Delivered</option>
+                </select>
+            </div>
+            <button onclick="updateOrderStatus()" class="btn btn-primary">Update Status</button>
+        </div>
+    </div>
+
+    <!-- Modal for Add Category -->
+    <div id="categoryModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2>Add New Category</h2>
+            <form id="add-category-form">
+                <div class="form-group">
+                    <label for="category-name">Category Name *</label>
+                    <input type="text" id="category-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="category-description">Description</label>
+                    <textarea id="category-description" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Category</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentOrderId = null;
+        let categories = [];
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTime();
+            setInterval(updateTime, 60000); // Update time every minute
+            
+            loadDashboardData();
+            setupEventListeners();
+        });
+
+        // Update current time
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = 
+                now.toLocaleDateString() + ' ' + now.toLocaleTimeString();
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const section = this.dataset.section;
+                    showSection(section);
+                });
+            });
+
+            // Order tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    loadOrders(this.dataset.status);
+                });
+            });
+
+            // Add product form
+            document.getElementById('add-product-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addProduct();
+            });
+
+            // Add category form
+            document.getElementById('add-category-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addCategory();
+            });
+        }
+
+        // Show section
+        function showSection(section) {
+            // Update navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`[data-section="${section}"]`).classList.add('active');
+
+            // Update header
+            document.getElementById('current-section').textContent = 
+                section.charAt(0).toUpperCase() + section.slice(1).replace('-', ' ');
+
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(sec => {
+                sec.style.display = 'none';
+            });
+
+            // Show selected section
+            document.getElementById(section).style.display = 'block';
+
+            // Load data for section
+            switch(section) {
+                case 'dashboard':
+                    loadDashboardData();
+                    break;
+                case 'orders':
+                    loadOrders('');
+                    break;
+                case 'products':
+                    loadProducts();
+                    loadCategories();
+                    break;
+                case 'categories':
+                    loadCategories();
+                    break;
+                case 'users':
+                    loadUsers();
+                    break;
+            }
+        }
+
+        // Refresh data
+        function refreshData() {
+            const currentSection = document.querySelector('.nav-item.active').dataset.section;
+            switch(currentSection) {
+                case 'dashboard':
+                    loadDashboardData();
+                    break;
+                case 'orders':
+                    const activeTab = document.querySelector('.tab.active');
+                    loadOrders(activeTab ? activeTab.dataset.status : '');
+                    break;
+                case 'products':
+                    loadProducts();
+                    break;
+                case 'categories':
+                    loadCategories();
+                    break;
+                case 'users':
+                    loadUsers();
+                    break;
+            }
+            showNotification('Data refreshed');
+        }
+
+        // API Call function
+        async function apiCall(endpoint, method = 'GET', data = null) {
+            try {
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                };
+                
+                if (data && (method === 'POST' || method === 'PUT')) {
+                    options.body = JSON.stringify(data);
+                }
+
+                const response = await fetch(endpoint, options);
+                const result = await response.json();
+                
+                if (!result.success) {
+                    throw new Error(result.message || 'API call failed');
+                }
+                
+                return result;
+            } catch (error) {
+                console.error('API Error:', error);
+                showNotification('Error: ' + error.message, 'error');
+                throw error;
+            }
+        }
+
+        // Load dashboard data
+        async function loadDashboardData() {
+            try {
+                const stats = await apiCall('http://localhost/sugarfix/admin.php?action=dashboard_stats');
+                
+                // Update stats
+                document.getElementById('total-orders').textContent = stats.data.total_orders || 0;
+                document.getElementById('total-revenue').textContent = 
+                    '$' + (parseFloat(stats.data.total_revenue || 0)).toFixed(2);
+                document.getElementById('total-users').textContent = stats.data.total_users || 0;
+                document.getElementById('total-products').textContent = stats.data.total_products || 0;
+
+                // Update recent orders
+                const recentOrders = stats.data.recent_orders || [];
+                const tbody = document.getElementById('recent-orders');
+                tbody.innerHTML = '';
+
+                recentOrders.forEach(order => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>#${order.id}</td>
+                        <td>${order.full_name}</td>
+                        <td>$${parseFloat(order.total_amount).toFixed(2)}</td>
+                        <td><span class="status status-${order.status}">${order.status}</span></td>
+                        <td>${new Date(order.order_date).toLocaleDateString()}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary" onclick="viewOrderDetails(${order.id})">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Failed to load dashboard data:', error);
+            }
+        }
+
+        // Load orders
+        async function loadOrders(status = '') {
+            try {
+                let endpoint = 'http://localhost/sugarfix/orders.php?action=all_orders';
+                if (status) {
+                    endpoint += `&status=${status}`;
+                }
+
+                const result = await apiCall(endpoint);
+                const tbody = document.getElementById('all-orders');
+                tbody.innerHTML = '';
+
+                result.data.forEach(order => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>#${order.id}</td>
+                        <td>${order.full_name}</td>
+                        <td>$${parseFloat(order.total_amount).toFixed(2)}</td>
+                        <td><span class="status status-${order.status}">${order.status}</span></td>
+                        <td>${new Date(order.order_date).toLocaleDateString()}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary" onclick="viewOrderDetails(${order.id})">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-primary" onclick="showStatusModal(${order.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Failed to load orders:', error);
+            }
+        }
+
+        // Load products
+        async function loadProducts() {
+            try {
+                const result = await apiCall('http://localhost/sugarfix/products.php?action=view_all');
+                const tbody = document.getElementById('products-list');
+                tbody.innerHTML = '';
+
+                result.data.forEach(product => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${product.id}</td>
+                        <td>
+                            ${product.image_url ? 
+                                `<img src="${product.image_url}" alt="${product.name}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">` : 
+                                '<i class="fas fa-image" style="font-size: 24px; color: #ccc;"></i>'
+                            }
+                        </td>
+                        <td>${product.name}</td>
+                        <td>${product.category_name || 'Uncategorized'}</td>
+                        <td>$${parseFloat(product.price).toFixed(2)}</td>
+                        <td>${product.is_available ? 
+                            '<span class="status" style="background-color: #d4edda; color: #155724;">Available</span>' : 
+                            '<span class="status" style="background-color: #f8d7da; color: #721c24;">Unavailable</span>'
+                        }</td>
+                        <td>
+              
+                            <button class="btn btn-sm btn-danger" onclick="deleteProduct(${product.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Failed to load products:', error);
+            }
+        }
+
+        // Load categories
+        async function loadCategories() {
+            try {
+                // First, load categories for the select dropdown
+                const result = await apiCall('http://localhost/sugarfix/categories.php');
+                categories = result.data;
+                
+                // Populate category dropdown in add product form
+                const categorySelect = document.getElementById('product-category');
+                categorySelect.innerHTML = '<option value="">Select Category</option>';
+                
+                // Load all categories to get full list
+                // Note: You'll need to create an endpoint to get all categories
+                // For now, we'll use a workaround
+                fetchAllCategories();
+                
+            } catch (error) {
+                console.error('Failed to load categories:', error);
+            }
+        }
+
+        async function fetchAllCategories() {
+            try {
+                // This is a workaround - you should create a proper endpoint to get all categories
+                const response = await fetch('http://localhost/sugarfix/categories.php');
+                if (response.ok) {
+                    const result = await response.json();
+                    if (result.success) {
+                        categories = result.data;
+                        
+                        // Update category dropdown
+                        const categorySelect = document.getElementById('product-category');
+                        categorySelect.innerHTML = '<option value="">Select Category</option>';
+                        
+                        categories.forEach(category => {
+                            const option = document.createElement('option');
+                            option.value = category.id;
+                            option.textContent = category.name;
+                            categorySelect.appendChild(option);
+                        });
+                        
+                        // Update categories list table
+                        const tbody = document.getElementById('categories-list');
+                        tbody.innerHTML = '';
+                        
+                        categories.forEach(category => {
+                            const row = document.createElement('tr');
+                            row.innerHTML = `
+                                <td>${category.id}</td>
+                                <td>${category.name}</td>
+                                <td>${category.description || ''}</td>
+                                <td>
+                               
+                                    <button class="btn btn-sm btn-danger" onclick="deleteCategory(${category.id})">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            `;
+                            tbody.appendChild(row);
+                        });
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to fetch all categories:', error);
+            }
+        }
+
+        // Load users
+        async function loadUsers() {
+            try {
+                const result = await apiCall('http://localhost/sugarfix/admin.php?action=all_users');
+                const tbody = document.getElementById('users-list');
+                tbody.innerHTML = '';
+
+                result.data.forEach(user => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${user.id}</td>
+                        <td>${user.username}</td>
+                        <td>${user.email}</td>
+                        <td>${user.full_name}</td>
+                        <td>${user.user_type}</td>
+                        <td>${new Date(user.created_at).toLocaleDateString()}</td>
+                        <td>
+                            
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Failed to load users:', error);
+            }
+        }
+
+        // View order details
+        async function viewOrderDetails(orderId) {
+            try {
+                const result = await apiCall(`http://localhost/sugarfix/orders.php?action=details&order_id=${orderId}`);
+                const order = result.data;
+                
+                let itemsHtml = '';
+                if (order.items && order.items.length > 0) {
+                    itemsHtml = `
+                        <h3>Order Items</h3>
+                        <table style="width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${order.items.map(item => `
+                                    <tr>
+                                        <td>${item.name}</td>
+                                        <td>${item.quantity}</td>
+                                        <td>$${parseFloat(item.price).toFixed(2)}</td>
+                                        <td>$${(parseFloat(item.price) * parseInt(item.quantity)).toFixed(2)}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                }
+                
+                document.getElementById('order-details').innerHTML = `
+                    <p><strong>Order ID:</strong> #${order.id}</p>
+                    <p><strong>Customer:</strong> ${order.full_name || 'N/A'}</p>
+                    <p><strong>Total Amount:</strong> $${parseFloat(order.total_amount).toFixed(2)}</p>
+                    <p><strong>Status:</strong> <span class="status status-${order.status}">${order.status}</span></p>
+                    <p><strong>Order Date:</strong> ${new Date(order.order_date).toLocaleString()}</p>
+                    <p><strong>Delivery Address:</strong> ${order.delivery_address}</p>
+                    ${order.customer_notes ? `<p><strong>Notes:</strong> ${order.customer_notes}</p>` : ''}
+                    ${itemsHtml}
+                `;
+                
+                document.getElementById('orderModal').style.display = 'block';
+            } catch (error) {
+                console.error('Failed to load order details:', error);
+            }
+        }
+
+        // Show status modal
+        function showStatusModal(orderId) {
+            currentOrderId = orderId;
+            document.getElementById('statusModal').style.display = 'block';
+        }
+
+        // Update order status
+        async function updateOrderStatus() {
+            if (!currentOrderId) return;
+            
+            const status = document.getElementById('status-select').value;
+            
+            try {
+                await apiCall('http://localhost/sugarfix/orders.php?action=update_status', 'POST', {
+                    order_id: currentOrderId,
+                    status: status
+                });
+                
+                showNotification('Order status updated successfully');
+                closeModal();
+                loadOrders();
+                loadDashboardData();
+            } catch (error) {
+                console.error('Failed to update order status:', error);
+            }
+        }
+
+        // Add product
+        async function addProduct() {
+            const productData = {
+                name: document.getElementById('product-name').value,
+                price: document.getElementById('product-price').value,
+                category_id: document.getElementById('product-category').value,
+                description: document.getElementById('product-description').value,
+                ingredients: document.getElementById('product-ingredients').value,
+                weight: document.getElementById('product-weight').value,
+                image_url: document.getElementById('product-image').value
+            };
+
+            try {
+                await apiCall('http://localhost/sugarfix/admin.php?action=add_product', 'POST', productData);
+                showNotification('Product added successfully');
+                
+                // Reset form
+                document.getElementById('add-product-form').reset();
+                
+                // Reload products
+                loadProducts();
+                
+                // Switch to products section
+                showSection('products');
+            } catch (error) {
+                console.error('Failed to add product:', error);
+            }
+        }
+
+        // Add category
+        async function addCategory() {
+            const categoryData = {
+                name: document.getElementById('category-name').value,
+                description: document.getElementById('category-description').value
+            };
+
+            try {
+                await apiCall('http://localhost/sugarfix/admin.php?action=add_category', 'POST', categoryData);
+                showNotification('Category added successfully');
+                
+                // Reset form
+                document.getElementById('add-category-form').reset();
+                closeModal();
+                
+                // Reload categories
+                fetchAllCategories();
+            } catch (error) {
+                console.error('Failed to add category:', error);
+            }
+        }
+
+        // Delete product
+        async function deleteProduct(productId) {
+            if (!confirm('Are you sure you want to delete this product?')) return;
+            
+            try {
+                await apiCall(`http://localhost/sugarfix/admin.php?action=delete_product&id=${productId}`, 'POST');
+                showNotification('Product deleted successfully');
+                loadProducts();
+                loadDashboardData();
+            } catch (error) {
+                console.error('Failed to delete product:', error);
+            }
+        }
+
+        // Delete category
+        async function deleteCategory(categoryId) {
+            if (!confirm('Are you sure you want to delete this category?')) return;
+            
+            try {
+                await apiCall(`http://localhost/sugarfix/admin.php?action=delete_category&id=${categoryId}`, 'POST');
+                showNotification('Category deleted successfully');
+                fetchAllCategories();
+            } catch (error) {
+                console.error('Failed to delete category:', error);
+            }
+        }
+
+        // Show add product form
+        function showAddProductForm() {
+            showSection('add-product');
+        }
+
+        // Show add category form
+        function showAddCategoryForm() {
+            document.getElementById('categoryModal').style.display = 'block';
+        }
+
+        // Close modal
+        function closeModal() {
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.style.display = 'none';
+            });
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                background-color: ${type === 'error' ? '#f44336' : '#4CAF50'};
+                color: white;
+                border-radius: 5px;
+                z-index: 1001;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Edit product (placeholder - you need to implement this)
+        function editProduct(productId) {
+            // You'll need to create an edit form and API endpoint
+            alert('Edit product functionality to be implemented');
+        }
+
+        // Edit category (placeholder)
+        function editCategory(categoryId) {
+            alert('Edit category functionality to be implemented');
+        }
+
+        // Edit user (placeholder)
+        function editUser(userId) {
+            alert('Edit user functionality to be implemented');
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                closeModal();
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Sugarfix</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="cart.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Simplified Profile Styles */
+        .profile-page {
+            padding: 40px 0 60px;
+            min-height: 70vh;
+        }
+
+        .profile-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        @media (max-width: 768px) {
+            .profile-container {
+                padding: 25px;
+                margin: 0 15px;
+            }
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+
+        .avatar-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #e91e63;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .avatar-image img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .profile-header h1 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .profile-email {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .member-since {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Profile Details */
+        .profile-details {
+            margin-bottom: 40px;
+        }
+
+        .detail-section {
+            margin-bottom: 30px;
+        }
+
+        .detail-section h2 {
+            color: #333;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .detail-section h2 i {
+            color: #e91e63;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .detail-item {
+            margin-bottom: 15px;
+        }
+
+        .detail-label {
+            display: block;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            color: #333;
+            font-size: 1rem;
+            padding: 8px 0;
+        }
+
+        .detail-value.empty {
+            color: #999;
+            font-style: italic;
+        }
+
+        /* Action Buttons */
+        .profile-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+        }
+
+        .btn-edit-profile, .btn-change-password, .btn-logout {
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-edit-profile {
+            background: #e91e63;
+            color: white;
+        }
+
+        .btn-edit-profile:hover {
+            background: #d81b60;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        .btn-change-password {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-change-password:hover {
+            background: #3d8b40;
+            transform: translateY(-2px);
+        }
+
+        .btn-logout {
+            background: #ff5252;
+            color: white;
+        }
+
+        .btn-logout:hover {
+            background: #ff0000;
+            transform: translateY(-2px);
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            text-decoration: none;
+            margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+
+        .back-button:hover {
+            color: #e91e63;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">🍰 Sugarfix</a>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link">Cakes</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <div class="nav-icons">
+                    <a href="cart.html" class="nav-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count">0</span>
+                    </a>
+                    <div id="auth-buttons">
+                        <button onclick="showLogin()" class="btn-login">Login</button>
+                        <button onclick="showRegister()" class="btn-register">Register</button>
+                    </div>
+                    <div id="user-menu" style="display: none;">
+                        <span id="username-display"></span>
+                        <button onclick="logout()" class="btn-logout">Logout</button>
+                        <a href="orders.html" class="nav-link"><i class="fas fa-clipboard-list"></i> My Orders</a>
+                        <a href="profile.html" class="nav-link"><i class="fas fa-user"></i> Profile</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Home</a> / <span>My Profile</span>
+        </div>
+    </div>
+
+    <!-- Simple Profile Page -->
+    <div class="container">
+        <div class="profile-page">
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+            
+            <div class="profile-container">
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <div class="avatar-image" id="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <h1 id="profile-full-name">Loading...</h1>
+                    <div class="profile-email" id="profile-email">Loading...</div>
+                    <div class="member-since" id="member-since">Member since Loading...</div>
+                </div>
+
+                <!-- Profile Details -->
+                <div class="profile-details">
+                    <!-- Personal Information -->
+                    <div class="detail-section">
+                        <h2><i class="fas fa-user-circle"></i> Personal Information</h2>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="detail-label"><i class="fas fa-user"></i> Full Name</span>
+                                <div class="detail-value" id="detail-full-name">Loading...</div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label"><i class="fas fa-at"></i> Username</span>
+                                <div class="detail-value" id="detail-username">Loading...</div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label"><i class="fas fa-envelope"></i> Email Address</span>
+                                <div class="detail-value" id="detail-email">Loading...</div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label"><i class="fas fa-phone"></i> Phone Number</span>
+                                <div class="detail-value" id="detail-phone">Loading...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="detail-section">
+                        <h2><i class="fas fa-address-card"></i> Contact Information</h2>
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fas fa-map-marker-alt"></i> Delivery Address</span>
+                            <div class="detail-value" id="detail-address">Loading...</div>
+                        </div>
+                    </div>
+
+                    <!-- Account Information -->
+                    <div class="detail-section">
+                        <h2><i class="fas fa-info-circle"></i> Account Information</h2>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="detail-label"><i class="fas fa-calendar"></i> Account Created</span>
+                                <div class="detail-value" id="detail-created">Loading...</div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label"><i class="fas fa-clipboard-list"></i> Total Orders</span>
+                                <div class="detail-value" id="detail-total-orders">0</div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label"><i class="fas fa-heart"></i> Wishlist Items</span>
+                                <div class="detail-value" id="detail-wishlist-count">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="profile-actions">
+                   
+                    <button onclick="logout()" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="change-password-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-key"></i> Change Password</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="change-password-form">
+                <div class="form-group">
+                    <label for="current-password">Current Password *</label>
+                    <input type="password" id="current-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-password">New Password *</label>
+                    <input type="password" id="new-password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm New Password *</label>
+                    <input type="password" id="confirm-password" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">Change Password</button>
+                    <button type="button" class="btn-cancel" onclick="closeModal('change-password-modal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sugarfix</h3>
+                    <p>Making your celebrations sweeter with our delicious handcrafted cakes and pastries.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="products.html">Cakes</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="cart.html">Shopping Cart</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <a href="faq.html">FAQ</a>
+                    <a href="shipping.html">Shipping Info</a>
+                    <a href="returns.html">Returns Policy</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Cake Street, Colombo</p>
+                    <p><i class="fas fa-phone"></i> +94 77 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> info@sugarfix.com</p>
+                    <p><i class="fas fa-clock"></i> Mon-Sat: 8:00 AM - 8:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sugarfix. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Simple Profile JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProfileData();
+            setupModalEvents();
+        });
+
+        function loadProfileData() {
+            try {
+                // Get current user from localStorage
+                const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+                
+                if (!currentUser) {
+                    // If no user is logged in, redirect to login
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                // Update profile header
+                document.getElementById('profile-full-name').textContent = currentUser.full_name || currentUser.username || 'User';
+                document.getElementById('profile-email').textContent = currentUser.email || 'No email';
+                document.getElementById('member-since').textContent = `Member since ${currentUser.created_at ? new Date(currentUser.created_at).getFullYear() : '2024'}`;
+
+                // Update personal information
+                document.getElementById('detail-full-name').textContent = currentUser.full_name || 'Not set';
+                document.getElementById('detail-username').textContent = currentUser.username || 'Not set';
+                document.getElementById('detail-email').textContent = currentUser.email || 'Not set';
+                document.getElementById('detail-phone').textContent = currentUser.phone || 'Not set';
+
+                // Update contact information
+                document.getElementById('detail-address').textContent = currentUser.address || 'No address saved';
+
+                // Update account information
+                document.getElementById('detail-created').textContent = currentUser.created_at ? 
+                    new Date(currentUser.created_at).toLocaleDateString() : 'Not available';
+                
+                // Load additional data
+                loadAdditionalData(currentUser.id);
+                
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                showMessage('Failed to load profile data', 'error');
+            }
+        }
+
+        async function loadAdditionalData(userId) {
+            try {
+                // Load total orders
+                const ordersData = localStorage.getItem(`orders_${userId}`);
+                const orders = ordersData ? JSON.parse(ordersData) : [];
+                document.getElementById('detail-total-orders').textContent = orders.length;
+
+                // Load wishlist count
+                const wishlistData = localStorage.getItem(`wishlist_${userId}`);
+                const wishlist = wishlistData ? JSON.parse(wishlistData) : [];
+                document.getElementById('detail-wishlist-count').textContent = wishlist.length;
+
+            } catch (error) {
+                console.error('Error loading additional data:', error);
+            }
+        }
+
+        function setupModalEvents() {
+            // Change password form submission
+            const changePasswordForm = document.getElementById('change-password-form');
+            if (changePasswordForm) {
+                changePasswordForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const currentPassword = document.getElementById('current-password').value;
+                    const newPassword = document.getElementById('new-password').value;
+                    const confirmPassword = document.getElementById('confirm-password').value;
+
+                    if (newPassword !== confirmPassword) {
+                        showMessage('New passwords do not match', 'error');
+                        return;
+                    }
+
+                    if (newPassword.length < 6) {
+                        showMessage('Password must be at least 6 characters', 'error');
+                        return;
+                    }
+
+                    // Simulate password change
+                    showMessage('Password changed successfully!', 'success');
+                    closeModal('change-password-modal');
+                    changePasswordForm.reset();
+                });
+            }
+
+            // Close modals
+            document.querySelectorAll('.close').forEach(closeBtn => {
+                closeBtn.addEventListener('click', function() {
+                    this.closest('.modal').style.display = 'none';
+                });
+            });
+
+            // Close modal when clicking outside
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    e.target.style.display = 'none';
+                }
+            });
+        }
+
+        function showChangePasswordForm() {
+            document.getElementById('change-password-modal').style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        // Reuse showMessage function from script.js
+        function showMessage(message, type = 'info') {
+            // Check if global showMessage exists
+            if (window.showMessage) {
+                window.showMessage(message, type);
+                return;
+            }
+            
+            // Fallback implementation
+            alert(message);
+        }
+    </script>
+</body>
+</html>

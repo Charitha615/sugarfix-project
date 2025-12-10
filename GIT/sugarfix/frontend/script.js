@@ -6,10 +6,23 @@ let cartItems = [];
 
 // DOM Content Loaded
 document.addEventListener('DOMContentLoaded', function() {
+    // Initialize only what exists on current page
+    initPage();
+});
+
+// Initialize page based on available elements
+function initPage() {
     checkAuthStatus();
-    loadCategories();
-    loadPopularProducts();
     updateCartCount();
+    
+    // Check if elements exist before trying to use them
+    if (document.getElementById('categories-grid')) {
+        loadCategories();
+    }
+    
+    if (document.getElementById('products-grid')) {
+        loadPopularProducts();
+    }
     
     // Event listeners for modals
     setupModalListeners();
@@ -19,7 +32,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Hamburger menu
     setupMobileMenu();
-});
+}
 
 // Authentication Functions
 function checkAuthStatus() {
@@ -31,27 +44,42 @@ function checkAuthStatus() {
 }
 
 function showUserMenu() {
-    document.getElementById('auth-buttons').style.display = 'none';
-    document.getElementById('user-menu').style.display = 'block';
-    document.getElementById('username-display').textContent = currentUser.username;
+    const authButtons = document.getElementById('auth-buttons');
+    const userMenu = document.getElementById('user-menu');
+    const usernameDisplay = document.getElementById('username-display');
+    
+    if (authButtons) authButtons.style.display = 'none';
+    if (userMenu) userMenu.style.display = 'block';
+    if (usernameDisplay) usernameDisplay.textContent = currentUser.username;
 }
 
 function showLogin() {
-    document.getElementById('login-modal').style.display = 'block';
-    document.getElementById('register-modal').style.display = 'none';
+    const loginModal = document.getElementById('login-modal');
+    const registerModal = document.getElementById('register-modal');
+    
+    if (loginModal) loginModal.style.display = 'block';
+    if (registerModal) registerModal.style.display = 'none';
 }
 
 function showRegister() {
-    document.getElementById('register-modal').style.display = 'none';
-    document.getElementById('login-modal').style.display = 'block';
+    const loginModal = document.getElementById('login-modal');
+    const registerModal = document.getElementById('register-modal');
+    
+    if (registerModal) registerModal.style.display = 'block';
+    if (loginModal) loginModal.style.display = 'none';
 }
 
 function logout() {
     localStorage.removeItem('currentUser');
     currentUser = null;
     cartItems = [];
-    document.getElementById('auth-buttons').style.display = 'block';
-    document.getElementById('user-menu').style.display = 'none';
+    
+    const authButtons = document.getElementById('auth-buttons');
+    const userMenu = document.getElementById('user-menu');
+    
+    if (authButtons) authButtons.style.display = 'block';
+    if (userMenu) userMenu.style.display = 'none';
+    
     updateCartCount();
     showMessage('Logged out successfully', 'success');
 }
@@ -84,7 +112,10 @@ async function apiCall(endpoint, options = {}) {
 }
 
 function showLoading(show) {
-    document.getElementById('loading').style.display = show ? 'flex' : 'none';
+    const loadingEl = document.getElementById('loading');
+    if (loadingEl) {
+        loadingEl.style.display = show ? 'flex' : 'none';
+    }
 }
 
 function showMessage(message, type = 'info') {
@@ -126,6 +157,8 @@ async function loadCategories() {
 
 function displayCategories(categories) {
     const grid = document.getElementById('categories-grid');
+    if (!grid) return;
+    
     grid.innerHTML = categories.map(category => `
         <div class="category-card" onclick="window.location.href='products.html?category=${category.id}'">
             <i class="fas fa-birthday-cake"></i>
@@ -147,10 +180,18 @@ async function loadPopularProducts() {
 
 function displayProducts(products) {
     const grid = document.getElementById('products-grid');
+    if (!grid) return;
+    
     grid.innerHTML = products.map(product => `
         <div class="product-card">
             <div class="product-image">
-                <i class="fas fa-birthday-cake"></i>
+                ${product.image_url ? 
+                    `<img src="${product.image_url}" alt="${product.name}" 
+                          onerror="this.onerror=null; this.src='images/cake-placeholder.jpg'">` :
+                    `<div class="product-image-placeholder">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>`
+                }
             </div>
             <div class="product-info">
                 <h3>${product.name}</h3>
@@ -192,17 +233,21 @@ async function addToCart(productId) {
 }
 
 async function updateCartCount() {
+    const cartCount = document.getElementById('cart-count');
+    if (!cartCount) return;
+    
     if (!currentUser) {
-        document.getElementById('cart-count').textContent = '0';
+        cartCount.textContent = '0';
         return;
     }
     
     try {
         const data = await apiCall(`cart.php?action=get&user_id=${currentUser.id}`);
         cartItems = data.data || [];
-        document.getElementById('cart-count').textContent = cartItems.length;
+        cartCount.textContent = cartItems.length;
     } catch (error) {
         console.error('Error updating cart count:', error);
+        cartCount.textContent = '0';
     }
 }
 
@@ -211,7 +256,10 @@ function setupModalListeners() {
     // Close modals when clicking X
     document.querySelectorAll('.close').forEach(closeBtn => {
         closeBtn.addEventListener('click', function() {
-            this.closest('.modal').style.display = 'none';
+            const modal = this.closest('.modal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
         });
     });
     
@@ -226,21 +274,32 @@ function setupModalListeners() {
 // Form Functions
 function setupFormListeners() {
     // Login form
-    document.getElementById('login-form').addEventListener('submit', async function(e) {
-        e.preventDefault();
-        await handleLogin();
-    });
+    const loginForm = document.getElementById('login-form');
+    if (loginForm) {
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            await handleLogin();
+        });
+    }
     
     // Register form
-    document.getElementById('register-form').addEventListener('submit', async function(e) {
-        e.preventDefault();
-        await handleRegister();
-    });
+    const registerForm = document.getElementById('register-form');
+    if (registerForm) {
+        registerForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            await handleRegister();
+        });
+    }
 }
 
 async function handleLogin() {
-    const username = document.getElementById('login-username').value;
-    const password = document.getElementById('login-password').value;
+    const usernameInput = document.getElementById('login-username');
+    const passwordInput = document.getElementById('login-password');
+    
+    if (!usernameInput || !passwordInput) return;
+    
+    const username = usernameInput.value;
+    const password = passwordInput.value;
     
     try {
         const data = await apiCall('auth.php?action=login', {
@@ -250,29 +309,44 @@ async function handleLogin() {
         
         currentUser = data.data;
         localStorage.setItem('currentUser', JSON.stringify(currentUser));
-        document.getElementById('login-modal').style.display = 'none';
+        
+        const loginModal = document.getElementById('login-modal');
+        if (loginModal) loginModal.style.display = 'none';
+        
         showUserMenu();
         updateCartCount();
         showMessage('Login successful!', 'success');
         
         // Reload products to update add to cart buttons
-        loadPopularProducts();
+        if (document.getElementById('products-grid')) {
+            loadPopularProducts();
+        }
     } catch (error) {
         console.error('Login error:', error);
     }
 }
 
 async function handleRegister() {
+    const regUsername = document.getElementById('reg-username');
+    const regEmail = document.getElementById('reg-email');
+    const regPassword = document.getElementById('reg-password');
+    const regConfirmPassword = document.getElementById('reg-confirm-password');
+    const regFullname = document.getElementById('reg-fullname');
+    const regPhone = document.getElementById('reg-phone');
+    const regAddress = document.getElementById('reg-address');
+    
+    if (!regUsername || !regEmail || !regPassword || !regConfirmPassword) return;
+    
     const formData = {
-        username: document.getElementById('reg-username').value,
-        email: document.getElementById('reg-email').value,
-        password: document.getElementById('reg-password').value,
-        full_name: document.getElementById('reg-fullname').value,
-        phone: document.getElementById('reg-phone').value,
-        address: document.getElementById('reg-address').value
+        username: regUsername.value,
+        email: regEmail.value,
+        password: regPassword.value,
+        full_name: regFullname ? regFullname.value : '',
+        phone: regPhone ? regPhone.value : '',
+        address: regAddress ? regAddress.value : ''
     };
     
-    const confirmPassword = document.getElementById('reg-confirm-password').value;
+    const confirmPassword = regConfirmPassword.value;
     
     if (formData.password !== confirmPassword) {
         showMessage('Passwords do not match', 'error');
@@ -285,12 +359,15 @@ async function handleRegister() {
             body: JSON.stringify(formData)
         });
         
-        document.getElementById('register-modal').style.display = 'none';
+        const registerModal = document.getElementById('register-modal');
+        if (registerModal) registerModal.style.display = 'none';
+        
         showMessage('Registration successful! Please login.', 'success');
         showLogin();
         
         // Clear form
-        document.getElementById('register-form').reset();
+        const registerForm = document.getElementById('register-form');
+        if (registerForm) registerForm.reset();
     } catch (error) {
         console.error('Registration error:', error);
     }
@@ -301,7 +378,7 @@ function setupMobileMenu() {
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('.nav-menu');
     
-    if (hamburger) {
+    if (hamburger && navMenu) {
         hamburger.addEventListener('click', function() {
             navMenu.classList.toggle('active');
         });

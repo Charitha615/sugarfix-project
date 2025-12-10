@@ -74,13 +74,13 @@ if ($method == 'GET') {
     $id = $_GET['id'] ?? '';
     $category_id = $_GET['category_id'] ?? '';
     
-    if ($action == 'get_all') {
-        $product->getAllProducts();
-    } elseif ($action == 'get_product' && $id) {
-        $product->getProduct($id);
-    } elseif ($action == 'by_category' && $category_id) {
-        $product->getProductsByCategory($category_id);
-    } else {
+  if ($action == 'get_all' || $action == 'view_all') {
+    $product->getAllProducts();
+} elseif (($action == 'get_product' || $action == 'view') && $id) {
+    $product->getProduct($id);
+} elseif (($action == 'by_category' || $action == 'view_category') && $category_id) {
+    $product->getProductsByCategory($category_id);
+} else {
         sendResponse(false, "Invalid action or missing parameters");
     }
 }

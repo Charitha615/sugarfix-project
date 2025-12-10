@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Sugarfix</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Privacy Page Styles */
+        .privacy-page, .terms-page {
+            padding: 40px 0 60px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: #e91e63;
+            border-radius: 2px;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 20px auto 0;
+            line-height: 1.6;
+        }
+
+        .last-updated {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .last-updated strong {
+            color: #333;
+        }
+
+        /* Content Sections */
+        .policy-container, .terms-container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        @media (max-width: 768px) {
+            .policy-container, .terms-container {
+                padding: 25px;
+            }
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h2 i {
+            color: #e91e63;
+            font-size: 1.2rem;
+        }
+
+        .section h3 {
+            color: #333;
+            margin: 25px 0 15px;
+            font-size: 1.2rem;
+        }
+
+        .section p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .section ul, .section ol {
+            color: #666;
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .section li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .section li strong {
+            color: #333;
+        }
+
+        /* Table for data collection */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .data-table th {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            color: #333;
+            font-weight: 600;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .data-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            color: #666;
+        }
+
+        .data-table tr:hover {
+            background: #fafafa;
+        }
+
+        /* Contact Box */
+        .contact-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            border-left: 4px solid #e91e63;
+        }
+
+        .contact-box h3 {
+            margin: 0 0 15px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-box p {
+            margin: 0 0 10px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+        }
+
+        .contact-item i {
+            color: #e91e63;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 20px 0;
+            background: #f8f9fa;
+            margin-bottom: 40px;
+        }
+
+        .breadcrumb .container {
+            display: flex;
+            align-items: center;
+        }
+
+        .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: #e91e63;
+        }
+
+        .breadcrumb span {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .breadcrumb i {
+            margin: 0 8px;
+            color: #999;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .data-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .policy-container, .terms-container {
+                padding: 20px;
+            }
+            
+            .section h2 {
+                font-size: 1.3rem;
+            }
+            
+            .section h3 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">🍰 Sugarfix</a>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link">Cakes</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <div class="nav-icons">
+                    <a href="cart.html" class="nav-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count">0</span>
+                    </a>
+                    <div id="auth-buttons">
+                        <button onclick="showLogin()" class="btn-login">Login</button>
+                        <button onclick="showRegister()" class="btn-register">Register</button>
+                    </div>
+                    <div id="user-menu" style="display: none;">
+                        <span id="username-display"></span>
+                        <button onclick="logout()" class="btn-logout">Logout</button>
+                        <a href="orders.html" class="nav-link"><i class="fas fa-clipboard-list"></i> My Orders</a>
+                        <a href="profile.html" class="nav-link"><i class="fas fa-clipboard-list"></i> Profile</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Home</a> <i class="fas fa-chevron-right"></i> <span>Privacy Policy</span>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Page -->
+    <div class="container">
+        <div class="privacy-page">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>Privacy Policy</h1>
+                <p>Your privacy is important to us. This policy explains how we collect, use, and protect your personal information.</p>
+                <div class="last-updated">
+                    <strong>Last Updated:</strong> January 15, 2025
+                </div>
+            </div>
+
+            <!-- Privacy Content -->
+            <div class="policy-container">
+                <div class="section">
+                    <h2><i class="fas fa-info-circle"></i> Introduction</h2>
+                    <p>Welcome to Sugarfix. We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about this privacy policy, or our practices with regards to your personal information, please contact us at privacy@sugarfix.com.</p>
+                    <p>When you visit our website sugarfix.com, and use our services, you trust us with your personal information. We take your privacy very seriously. In this privacy policy, we seek to explain to you in the clearest way possible what information we collect, how we use it, and what rights you have in relation to it.</p>
+                </div>
+
+                <div class="section">
+                    <h2><i class="fas fa-database"></i> Information We Collect</h2>
+                    
+                    <h3>Personal Information You Disclose to Us</h3>
+                    <p>We collect personal information that you voluntarily provide to us when you register on the website, express an interest in obtaining information about us or our products and services, when you participate in activities on the website, or otherwise when you contact us.</p>
+                    
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Type of Data</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Contact Information</strong><br>Name, email, phone number, delivery address</td>
+                                <td>To process orders, deliver products, and communicate with you</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Payment Information</strong><br>Payment method details, billing address</td>
+                                <td>To process payments securely</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Account Information</strong><br>Username, password, preferences</td>
+                                <td>To create and manage your account</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Order Information</strong><br>Order history, delivery preferences</td>
+                                <td>To fulfill orders and provide customer support</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Information Automatically Collected</h3>
+                    <p>We automatically collect certain information when you visit, use, or navigate the website. This information does not reveal your specific identity but may include:</p>
+                    <ul>
+                        <li><strong>Device Information:</strong> IP address, device type, operating system, browser type</li>
+                        <li><strong>Usage Information:</strong> Pages visited, time spent, click patterns</li>
+                        <li><strong>Location Information:</strong> General location (city/country level)</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2><i class="fas fa-cogs"></i> How We Use Your Information</h2>
+                    <p>We use personal information collected via our website for a variety of business purposes described below:</p>
+                    
+                    <ul>
+                        <li><strong>To fulfill and manage your orders:</strong> Process payments, arrange shipping, and provide invoices</li>
+                        <li><strong>To deliver products to you:</strong> Coordinate delivery and communicate delivery updates</li>
+                        <li><strong>To respond to user inquiries/offer support:</strong> Respond to customer service requests</li>
+                        <li><strong>To send administrative information:</strong> Send order confirmations, updates, and policy changes</li>
+                        <li><strong>To protect our services:</strong> For fraud monitoring and prevention</li>
+                        <li><strong>To improve our website:</strong> Analyze usage patterns and optimize user experience</li>
+                        <li><strong>For marketing purposes:</strong> Send promotional communications (with your consent)</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2><i class="fas fa-share-alt"></i> Sharing Your Information</h2>
+                    <p>We only share information with your consent, to comply with laws, to provide you with services, to protect your rights, or to fulfill business obligations. We may share your information with:</p>
+                    
+                    <ul>
+                        <li><strong>Service Providers:</strong> Delivery companies, payment processors, IT service providers</li>
+                        <li><strong>Business Partners:</strong> Affiliated companies for joint promotions (with consent)</li>
+                        <li><strong>Legal Authorities:</strong> When required by law or to protect our rights</li>
+                    </ul>
+                    
+                    <p>We require all third parties to respect the security of your personal information and to treat it in accordance with the law.</p>
+                </div>
+
+                <div class="section">
+                    <h2><i class="fas fa-cookie"></i> Cookies and Tracking Technologies</h2>
+                    <p>We use cookies and similar tracking technologies to access or store information. Specific information about how we use such technologies and how you can refuse certain cookies is set out in our Cookie Policy.</p>
+                    
+                    <h3>Types of Cookies We Use:</h3>
+                    <ul>
+                        <li><strong>Essential Cookies:</strong> Necessary for website functionality</li>
+                        <li><strong>Performance Cookies:</strong> Help us understand how visitors interact</li>
+                        <li><strong>Functionality Cookies:</strong> Remember your preferences</li>
+                        <li><strong>Targeting Cookies:</strong> Used for advertising purposes</li>
+                    </ul>
+                    
+                    <p>You can control cookies through your browser settings. However, disabling cookies may affect your experience on our website.</p>
+                </div>
+
+                <div class="section">
+                    <h2><i class="fas fa-shield-alt"></i> Data Security</h2>
+                    <p>We have implemented appropriate technical and organizational security measures designed to protect the security of any personal information we process. However, please also remember that we cannot guarantee that the internet itself is 100% secure.</p>
+                    
+                    <p>Our security measures include:</p>
+                    <ul>
+                        <li>SSL encryption for data transmission</li>
+                        <li>Regular security assessments</li>
+                        <li>Access controls and authentication</li>
+                        <li>Secure payment processing</li>
+                        <li>Regular data backups</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2><i class="fas fa-clock"></i> Data Retention</h2>
+                    <p>We will only keep your personal information for as long as it is necessary for the purposes set out in this privacy policy, unless a longer retention period is required or permitted by law.</p>
+                    
+                    <ul>
+                        <li><strong>Account Information:</strong> Retained while your account is active</li>
+                        <li><strong>Order Information:</strong> Retained for 7 years for tax purposes</li>
+                        <li><strong>Marketing Data:</strong> Retained until you opt-out</li>
+                        <li><strong>Inactive Accounts:</strong> Deleted after 3 years of inactivity</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2><i class="fas fa-user-check"></i> Your Privacy Rights</h2>
+                    <p>Depending on your location, you may have certain rights regarding your personal information:</p>
+                    
+                    <ul>
+                        <li><strong>Access:</strong> Request copies of your personal data</li>
+                        <li><strong>Rectification:</strong> Request correction of inaccurate data</li>
+                        <li><strong>Erasure:</strong> Request deletion of your personal data</li>
+                        <li><strong>Restriction:</strong> Request restriction of processing</li>
+                        <li><strong>Objection:</strong> Object to our processing of your personal data</li>
+                        <li><strong>Data Portability:</strong> Request transfer of data to another organization</li>
+                        <li><strong>Withdraw Consent:</strong> Withdraw consent at any time</li>
+                    </ul>
+                    
+                    <p>To exercise these rights, please contact us using the details provided below.</p>
+                </div>
+
+                <div class="section">
+                    <h2><i class="fas fa-child"></i> Children's Privacy</h2>
+                    <p>Our services are not directed to children under 16. We do not knowingly collect personal information from children under 16. If you are a parent or guardian and believe your child has provided us with personal information, please contact us. If we become aware that we have collected personal information from a child under 16, we will take steps to delete such information.</p>
+                </div>
+
+                <div class="section">
+                    <h2><i class="fas fa-sync"></i> Policy Updates</h2>
+                    <p>We may update this privacy policy from time to time. The updated version will be indicated by an updated "Last Updated" date and the updated version will be effective as soon as it is accessible. We encourage you to review this privacy policy frequently to be informed of how we are protecting your information.</p>
+                </div>
+
+                <div class="contact-box">
+                    <h3><i class="fas fa-envelope"></i> Contact Us</h3>
+                    <p>If you have questions or comments about this policy, you may contact us at:</p>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>privacy@sugarfix.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+94 77 123 4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Cake Street, Colombo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sugarfix</h3>
+                    <p>Making your celebrations sweeter with our delicious handcrafted cakes and pastries.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="products.html">Cakes</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="cart.html">Shopping Cart</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <a href="faq.html">FAQ</a>
+                    <a href="shipping.html">Shipping Info</a>
+                    <a href="returns.html">Returns Policy</a>
+                    <a href="privacy.html" class="active">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Cake Street, Colombo</p>
+                    <p><i class="fas fa-phone"></i> +94 77 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> info@sugarfix.com</p>
+                    <p><i class="fas fa-clock"></i> Mon-Sat: 8:00 AM - 8:00 PM</p>
+                </div>
+            </div>
+           <div class="footer-bottom">
+                <p>&copy; 2025 Sugarfix. All rights reserved. | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
